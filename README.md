@@ -3,7 +3,6 @@
 <p align="center">
   <img
     src="https://capsule-render.vercel.app/api?type=waving&color=0:0D9488,100:7FFFD4&height=180&section=header&text=Omar%20Garcia&fontSize=58&fontColor=ffffff&fontAlignY=38&desc=AI%20Engineering%20%E2%80%A2%20Fine%20Tuning%20%E2%80%A2%20ML%20Engineering&descSize=18&descAlignY=62&descAlign=50&animation=fadeIn"
-    alt="Omar Garcia — AI Engineering • Fine Tuning • ML Engineering"
   />
 </p>
 
