@@ -17,9 +17,11 @@ def fetch(state, limit):
     excluded = ' '.join(f'-org:{org}' for org in EXCLUDED_ORGS)
     query = (f'is:pr author:{AUTHOR} -user:{AUTHOR} '
              f'{excluded} is:public is:{state}')
+    # A long-running PR can be accepted well after newer PRs were opened.
+    sort = 'updated' if state == 'merged' else 'created'
     result = subprocess.run(
         ['gh', 'api', '-X', 'GET', 'search/issues', '-f', f'q={query}',
-         '-f', 'sort=created', '-f', 'order=desc', '-f', f'per_page={limit}'],
+         '-f', f'sort={sort}', '-f', 'order=desc', '-f', f'per_page={limit}'],
         check=True, capture_output=True, text=True)
     data = json.loads(result.stdout)
     if data.get('incomplete_results', True):
@@ -44,7 +46,8 @@ def select(items, limit):
         if item['state'] != 'open' and not merged:
             continue
         unique[url] = item
-    return sorted(unique.values(), key=lambda row: (row['created_at'], row['html_url']),
+    return sorted(unique.values(), key=lambda row: (
+        row['pull_request'].get('merged_at') or row['created_at'], row['html_url']),
                   reverse=True)[:limit]
 
 
@@ -80,7 +83,7 @@ def main(argv=None):
         parser.error('limit must be between 1 and 100')
     before = args.readme.read_text(encoding='utf-8')
     update(before, '')  # Validate the boundary before contacting GitHub.
-    items = select(fetch('merged', args.limit) + fetch('open', args.limit), args.limit)
+    items = select(fetch('merged', 100) + fetch('open', args.limit), args.limit)
     block = render(items)
     after = update(before, block)
     print(block, end='')

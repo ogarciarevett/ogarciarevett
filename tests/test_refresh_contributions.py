@@ -36,6 +36,10 @@ class RefreshTests(unittest.TestCase):
                          [newer['html_url'], older['html_url']])
         self.assertEqual(len(refresh.select(rows, 1)), 1)
 
+    def test_recent_merge_of_older_pr_ranks_first(self):
+        old = pr(1, 'closed', merged='2026-10-19T12:00:00Z')
+        self.assertEqual(refresh.select([pr(12), old], 1), [old])
+
     def test_merge_transition_and_untrusted_title(self):
         row = pr(1, title='<img src=x> [link](evil)\nnext -- text')
         block = refresh.render([row])
@@ -66,7 +70,7 @@ class RefreshTests(unittest.TestCase):
             self.assertEqual(refresh.fetch('merged', 10), [])
         arguments = run.call_args.args[0]
         self.assertIn('q=is:pr author:ogarciarevett -user:ogarciarevett -org:claude-hackaton-madrid-team-1 -org:Edel-Finance -org:EignaLabs is:public is:merged', arguments)
-        self.assertIn('sort=created', arguments)
+        self.assertIn('sort=updated', arguments)
         self.assertIn('order=desc', arguments)
 
     def test_incomplete_search_and_api_failure_fail(self):

@@ -12,6 +12,11 @@ SCRIPT = Path(os.environ.get('PROFILE_PUBLISH_SCRIPT',
 BRANCH = 'automation/profile-contributions'
 
 
+def profile(feed, intro='Profile'):
+    return (intro + '\n<!-- LATEST-CONTRIBUTIONS:START -->\n' + feed +
+            '<!-- LATEST-CONTRIBUTIONS:END -->\n')
+
+
 class PublishProfileTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -50,7 +55,7 @@ p.chmod(0o700)
         self.git(self.root, 'init', '--bare', str(self.origin))
         self.work = self.clone('initial')
         self.git(self.work, 'switch', '-c', 'main')
-        (self.work / 'README.md').write_text('base profile\n')
+        (self.work / 'README.md').write_text(profile('base profile\n'))
         self.commit(self.work, 'seed')
         self.git(self.work, 'push', 'origin', 'HEAD:main')
         self.git(self.root, '--git-dir=' + str(self.origin), 'symbolic-ref', 'HEAD', 'refs/heads/main')
@@ -87,7 +92,7 @@ p.chmod(0o700)
     def publish(self, work=None, text='generated public feed\n', **overrides):
         work = work or self.work
         if text is not None:
-            (work / 'README.md').write_text(text)
+            (work / 'README.md').write_text(profile(text))
         return subprocess.run(['bash', str(SCRIPT)], cwd=work,
                               env=dict(self.env, **overrides), text=True, capture_output=True)
 
@@ -141,6 +146,33 @@ p.chmod(0o700)
         self.assertEqual(self.git(work, 'show', 'HEAD:profile.txt').stdout,
                          'new approved default content\n')
         self.git(work, 'merge-base', '--is-ancestor', new_base, self.ref(BRANCH))
+
+    def test_conflicting_generated_entries_keep_current_profile(self):
+        self.assert_success(self.publish())
+        previous = self.ref(BRANCH)
+        owner = self.clone('owner')
+        (owner / 'README.md').write_text(profile('owner feed\n', 'New intro'))
+        self.commit(owner, 'edit profile and feed')
+        self.git(owner, 'push', 'origin', 'HEAD:fixture-owner')
+        self.base = self.ref('fixture-owner')
+        self.git(self.root, '--git-dir=' + str(self.origin), 'update-ref', 'refs/heads/main', self.base)
+        work = self.clone('rerun')
+        (work / 'README.md').write_text(profile('fresh feed\n', 'New intro'))
+        self.assert_success(self.publish(work, text=None))
+        self.assertEqual(self.git(work, 'show', 'HEAD:README.md').stdout,
+                         profile('fresh feed\n', 'New intro'))
+        self.git(work, 'merge-base', '--is-ancestor', previous, self.ref(BRANCH))
+        self.git(work, 'merge-base', '--is-ancestor', self.base, self.ref(BRANCH))
+
+    def test_unrelated_topic_readme_edit_requires_review(self):
+        self.git(self.work, 'switch', '-c', BRANCH)
+        (self.work / 'README.md').write_text(profile('old feed\n', 'Manual edit'))
+        self.commit(self.work, 'manual edit')
+        self.git(self.work, 'push', 'origin', 'HEAD:' + BRANCH)
+        previous = self.ref(BRANCH)
+        self.assertNotEqual(self.publish(self.clone('rerun')).returncode, 0)
+        self.assertEqual(self.ref(BRANCH), previous)
+        self.assertFalse((self.root / 'pr.json').exists())
 
     def test_foreign_topic_content_is_rejected(self):
         self.git(self.work, 'switch', '-c', BRANCH)

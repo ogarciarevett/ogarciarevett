@@ -45,8 +45,23 @@ if git ls-remote --exit-code --heads origin "refs/heads/$UPDATE_BRANCH" >/dev/nu
     echo 'The automation README must be a regular non-executable blob.' >&2
     exit 1
   fi
+  # Favor the approved profile only if the topic changed just its generated feed.
+  ANCESTOR=$(git merge-base "$BASE" "origin/$UPDATE_BRANCH")
+  python3 -B - "$(dirname "$0")" "$ANCESTOR" "origin/$UPDATE_BRANCH" <<'PYTHON'
+import subprocess
+import sys
+sys.path.insert(0, sys.argv[1])
+from refresh_contributions import update
+
+def surrounding(ref):
+    readme = subprocess.check_output(['git', 'show', ref + ':README.md']).decode()
+    return update(readme, '')
+
+if surrounding(sys.argv[2]) != surrounding(sys.argv[3]):
+    sys.exit('Profile edits outside the generated section require review.')
+PYTHON
   git switch -c "$UPDATE_BRANCH" "origin/$UPDATE_BRANCH"
-  git merge --no-edit "$BASE"
+  git merge --no-edit -X theirs "$BASE"
 else
   status=$?
   [[ "$status" == 2 ]] || exit "$status"
