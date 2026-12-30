@@ -112,16 +112,16 @@ I'm a **Technical Lead & Senior Software Engineer** based in **Madrid 🇪🇸**
 
 Newest public merged and open PRs outside my account, excluding the hackathon team, refreshed weekly.
 <!-- LATEST-CONTRIBUTIONS:START -->
-- **Merged** [EignaLabs/.github#2](https://github.com/EignaLabs/.github/pull/2) — docs\(profile\): rewrite the org profile from the brand guide
-- **Merged** [EignaLabs/.github#1](https://github.com/EignaLabs/.github/pull/1) — docs: explain Eigna product scope and development status
-- **Merged** [Edel-Finance/edel-ai-config#24](https://github.com/Edel-Finance/edel-ai-config/pull/24) — chore\(ci\): actions on Node 24, pinned by SHA; Node 24.22.1
-- **Merged** [Edel-Finance/DefiLlama-Adapters#1](https://github.com/Edel-Finance/DefiLlama-Adapters/pull/1) — fix: pin Node.js security release and use Blacksmith
-- **Merged** [Edel-Finance/edel-ai-config#21](https://github.com/Edel-Finance/edel-ai-config/pull/21) — docs\(skills\): mark the eight tools now in the live TestNet contract
-- **Merged** [Edel-Finance/edel-ai-config#20](https://github.com/Edel-Finance/edel-ai-config/pull/20) — feat: add ChatGPT, Cursor, Gemini CLI and Pi packages
-- **Merged** [Edel-Finance/edel-ai-config#19](https://github.com/Edel-Finance/edel-ai-config/pull/19) — feat: add plugin and skill packages for Codex, Antigravity, Grok, Hermes, and OpenClaw
-- **Merged** [Edel-Finance/edel-ai-config#18](https://github.com/Edel-Finance/edel-ai-config/pull/18) — Document eight missing public MCP capabilities
-- **Merged** [Edel-Finance/edel-ai-config#14](https://github.com/Edel-Finance/edel-ai-config/pull/14) — Add capability rows for six agent tools
-- **Merged** [Edel-Finance/edel-ai-config#12](https://github.com/Edel-Finance/edel-ai-config/pull/12) — ci: run both jobs on Blacksmith runners
+- **Open** [stablyai/orca#28433](https://github.com/stablyai/orca/pull/28433) — feat\(codex-accounts\): switch accounts before a usage limit
+- **Open** [stablyai/orca#28432](https://github.com/stablyai/orca/pull/28432) — feat\(cli\): add orca file close
+- **Open** [stablyai/orca#28431](https://github.com/stablyai/orca/pull/28431) — fix\(computer-macos\): build the helper with the native Swift build system
+- **Open** [stablyai/orca#27451](https://github.com/stablyai/orca/pull/27451) — fix\(mobile\): preserve reading position across overlapping terminal snapshots
+- **Open** [nearai/ironclaw#6949](https://github.com/nearai/ironclaw/pull/6949) — fix\(product\): accept model set command syntax
+- **Merged** [crynta/terax-ai#1085](https://github.com/crynta/terax-ai/pull/1085) — fix\(pty\): avoid fish conda prompt recursion
+- **Open** [nanocoai/nanoclaw#3147](https://github.com/nanocoai/nanoclaw/pull/3147) — fix\(agent-runner\): keep destination reply context local
+- **Merged** [anthropics/buffa#358](https://github.com/anthropics/buffa/pull/358) — bench: measure selective inline lists
+- **Open** [nearai/ironclaw#6714](https://github.com/nearai/ironclaw/pull/6714) — test: isolate Trace Commons coverage from local state
+- **Merged** [elevenlabs/elevenlabs-python#818](https://github.com/elevenlabs/elevenlabs-python/pull/818) — fix: avoid blocking AsyncConversation startup
 <!-- LATEST-CONTRIBUTIONS:END -->
 
 [Browse the full contribution history](https://github.com/search?q=is%3Apr+author%3Aogarciarevett+-user%3Aogarciarevett+is%3Apublic&type=pullrequests&s=created&o=desc).
